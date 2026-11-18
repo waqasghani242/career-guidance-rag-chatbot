@@ -1,0 +1,9 @@
+.env
+venv/
+db/
+data/
+__pycache__/
+test_key.py
+read_test.py
+chunk_test.py
+search_test.py
