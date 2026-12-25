@@ -48,18 +48,41 @@ def answer(question):
     return text, sources
 
 
-st.set_page_config(page_title="Career Guidance Chatbot")
-st.title("Career Guidance Chatbot")
+st.set_page_config(page_title="Career Guidance Chatbot", page_icon="🎓")   
+
+with st.sidebar:
+    st.header("About")
+    st.write("A RAG chatbot that answers tech career questions from U.S. BLS Occupational Outlook Handbook PDFs.")
+    st.write("**Tech:** Python, Streamlit, ChromaDB, Groq API")
+    if st.button("Clear chat"):
+        st.session_state.messages = []
+        st.rerun()
+
+st.title("🎓 Career Guidance Chatbot")
 st.caption("Ask about tech careers. Answers come from U.S. BLS Occupational Outlook Handbook pages.")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+examples = [
+    "Which skills does a data scientist need?",
+    "How can I become a web developer?",
+    "What does a software developer do?",
+]
+clicked = None
+if not st.session_state.messages:
+    st.info("👋 Welcome! Ask me about tech careers, or try an example:")
+    cols = st.columns(3)
+    for col, ex in zip(cols, examples):
+        if col.button(ex, use_container_width=True):
+            clicked = ex
+
 for m in st.session_state.messages:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
 
-q = st.chat_input("Ask a career question (English)")
+typed = st.chat_input("Ask a career question (English)")
+q = typed or clicked
 if q:
     st.session_state.messages.append({"role": "user", "content": q})
     with st.chat_message("user"):

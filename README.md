@@ -1,5 +1,11 @@
 # Career Guidance Chatbot (RAG)
 
+## Demo
+![Data Scientist](screenshots/data-scientist.png)
+![Web Developer](screenshots/web-developer.png)
+![Salary](screenshots/salary.png)
+![Out of scope question](screenshots/out-of-scope.png)
+
 A Retrieval-Augmented Generation (RAG) chatbot that answers questions about tech careers using official job-profile pages. It only answers from the documents it retrieves, and says so when it does not have enough information.
 
 ## How it works
